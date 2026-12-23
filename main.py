@@ -12,11 +12,12 @@ OUTPUT_PATH = "/output/entry.txt"
 
 def main() -> None:
     """Validate the line against the gate, then write it as one line."""
-    assert 1 <= len(LINE) <= 100, "entry must be 1-100 characters"
+    assert 1 <= len(LINE) <= 100, "keep the fridge note within a hundred characters"
     assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
-    assert len(LINE.split()) <= 15, "entry must be at most 15 words"
+    words = len(LINE.split())
+    assert words <= 15, f"entry must be at most 15 words, got {words}"
 
-    os.makedirs("/output", exist_ok=True)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
     os.chmod(OUTPUT_PATH, 0o644)
